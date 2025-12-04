@@ -1,44 +1,73 @@
+
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <title>Convite Especial</title>
-    <style>
-        body {
-            background: #0d0d0d;
-            color: #00ff95;
-            font-family: monospace;
-            padding: 40px;
-            font-size: 18px;
-        }
-        .cursor {
-            display: inline-block;
-            width: 10px;
-            background: #00ff95;
-            animation: blink 0.8s infinite;
-        }
-        @keyframes blink {
-            0% { opacity: 1; }
-            50% { opacity: 0; }
-            100% { opacity: 1; }
-        }
-        #yes {
-            color: #00ff95;
-            text-decoration: none;
-            font-weight: bold;
-        }
-    </style>
+<meta charset="UTF-8">
+<title>Convite Especial</title>
+<style>
+    body{
+        background: #ffffff;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        margin-top: 80px;
+    }
+    h1{
+        font-size: 40px;
+        margin-bottom: 60px;
+    }
+    .btn{
+        padding: 22px 45px;
+        font-size: 30px;
+        border: none;
+        cursor: pointer;
+        border-radius: 14px;
+        transition: 0.1s;
+    }
+    #sim{
+        background:#00ff95;
+        font-weight: bold;
+        text-decoration: none;
+        color: black;
+    }
+    #nao{
+        background:#ff5c5c;
+        position: absolute;
+    }
+    #mensagem{
+        font-size: 32px;
+        margin-top: 40px;
+        display: none;
+    }
+</style>
 </head>
 <body>
-    <pre>
-const convite = {
-    pergunta: "Você gostaria de ir assistir Harry Potter comigo?",
-    resposta: null
-};
 
-console.log(convite.pergunta);
-    </pre>
+<h1>Você gostaria de assistir Harry Potter comigo? 🎬✨</h1>
 
-    <a id="yes" href="#">Sim, eu aceito 💚</a>
+<button id="sim" class="btn">SIM 💚</button>
+<button id="nao" class="btn">NÃO ❌</button>
+
+<div id="mensagem">Que horas posso ir te buscar? 💚✨</div>
+
+<script>
+const botaoNao = document.getElementById("nao");
+const botaoSim = document.getElementById("sim");
+const msg = document.getElementById("mensagem");
+
+function moverBotao() {
+    const x = Math.floor(Math.random() * 80);
+    const y = Math.floor(Math.random() * 80);
+    botaoNao.style.left = x + "%";
+    botaoNao.style.top = y + "%";
+}
+
+botaoNao.addEventListener("mouseover", moverBotao);
+botaoNao.addEventListener("click", moverBotao);
+
+botaoSim.addEventListener("click", function(){
+    msg.style.display = "block";
+});
+</script>
+
 </body>
 </html>
